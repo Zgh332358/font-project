@@ -1,0 +1,29 @@
+version: '3.8'
+
+services:
+  font-api:
+    build: .
+    ports:
+      - "8000:8000"
+    volumes:
+      - ./data:/app/data
+      - ./logs:/app/logs
+    environment:
+      - UPLOAD_DIR=./data/uploads
+      - OUTPUT_DIR=./data/fonts
+      - PREVIEW_DIR=./data/previews
+      - CACHE_DIR=./data/cache
+      - OCR_ENGINE=paddle
+      - VECTORIZATION_QUALITY=balanced
+      - FONTFORGE_PATH=/usr/bin/fontforge
+      - GOOGLE_FONTS_API_KEY=${GOOGLE_FONTS_API_KEY:-}
+      - HOST=0.0.0.0
+      - PORT=8000
+      - DEBUG=False
+    restart: unless-stopped
+    healthcheck:
+      test: ["CMD", "curl", "-f", "http://localhost:8000/health"]
+      interval: 30s
+      timeout: 10s
+      retries: 3
+      start_period: 40s
