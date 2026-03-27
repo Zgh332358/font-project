@@ -1,0 +1,49 @@
+# Python
+__pycache__/
+*.py[cod]
+*$py.class
+*.so
+.Python
+env/
+venv/
+.venv/
+.env
+
+# IDE
+.vscode/
+.idea/
+*.swp
+*.swo
+
+# Project data (exclude from image, mount as volume)
+data/uploads/*
+data/fonts/*
+data/svgs/*
+data/cache/*
+!data/.gitkeep
+
+# Test artifacts
+.pytest_cache/
+coverage.xml
+htmlcov/
+
+# OS
+.DS_Store
+Thumbs.db
+
+# Git
+.git/
+.gitignore
+.gitmodules
+
+# Documentation build
+docs/_build/
+*.md  # Exclude markdown source files
+
+# Logs
+*.log
+
+# Temporary files
+tmp/
+temp/
+.cache/
